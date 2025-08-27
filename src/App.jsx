@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Tooltip from "./components/Tooltip";
+import Switch from "./components/Switch";
 
 const App = () => {
   const [show, setShow] = useState(false);
@@ -16,18 +17,20 @@ const App = () => {
     setShow(false);
   }
 
-  return (
-    <div style={{ margin: "100px" }}>
-      <button
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-      >
-        Hover me
-      </button>
+  return <Switch />;
 
-      {show && <Tooltip text="I’m a tooltip!" position={pos} />}
-    </div>
-  );
+  // return (
+  //   <div style={{ margin: "100px" }}>
+  //     <button
+  //       onMouseEnter={handleMouseEnter}
+  //       onMouseLeave={handleMouseLeave}
+  //     >
+  //       Hover me
+  //     </button>
+
+  //     {show && <Tooltip text="I’m a tooltip!" position={pos} />}
+  //   </div>
+  // );
 };
 
 export default App;
