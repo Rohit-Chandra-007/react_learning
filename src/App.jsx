@@ -1,21 +1,33 @@
-import React from 'react';
-import Box from "./components/Box.jsx";
+import React, { useState } from "react";
+import Tooltip from "./components/Tooltip";
 
 const App = () => {
-  return <main className="App">
-    <Box>
-      <h1>Hello, World</h1>
-      <p>In this way i am passing children as props</p>
-    </Box>
-    <Box>
-      <h1>Hello, World</h1>
-      <p>In this way i am passing children as props</p>
-    </Box>
-    <Box><h1>Hello, World</h1>
-      <p>In this way i am passing children as props</p>
-    </Box>
-  </main>;
-}
+  const [show, setShow] = useState(false);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
 
+  function handleMouseEnter(e) {
+    const rect = e.target.getBoundingClientRect(); // Get button position
+    console.log(rect.left, rect.top, rect.right, rect.bottom);
+    setPos({ x: rect.left, y: rect.top - 30 }); // show tooltip above button
+    setShow(true);
+  }
+
+  function handleMouseLeave() {
+    setShow(false);
+  }
+
+  return (
+    <div style={{ margin: "100px" }}>
+      <button
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        Hover me
+      </button>
+
+      {show && <Tooltip text="I’m a tooltip!" position={pos} />}
+    </div>
+  );
+};
 
 export default App;
