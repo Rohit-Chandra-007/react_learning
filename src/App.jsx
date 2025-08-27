@@ -1,21 +1,34 @@
-import React from 'react';
-import Box from "./components/Box.jsx";
+import React, {useEffect, useState} from 'react';
+
+const LocalStorage = () => {
+  const [name, setName] = useState(() => {
+    const savedName = localStorage.getItem('name');
+    return savedName ? JSON.parse(savedName) : "";
+  });
+
+  useEffect(() => {
+    localStorage.setItem('name', JSON.stringify(name));
+  }, [name]);
+
+  function eventHandler(e) {
+    setName(e.target.value);
+  }
+
+  function clearEventHandler() {
+    setName('');
+  }
+
+  return (
+    <div>
+      <h1>Name: {name}</h1>
+      <input value={name} onChange={eventHandler}/>
+      <button onClick={clearEventHandler}>Clear</button>
+    </div>
+  );
+};
 
 const App = () => {
-  return <main className="App">
-    <Box>
-      <h1>Hello, World</h1>
-      <p>In this way i am passing children as props</p>
-    </Box>
-    <Box>
-      <h1>Hello, World</h1>
-      <p>In this way i am passing children as props</p>
-    </Box>
-    <Box><h1>Hello, World</h1>
-      <p>In this way i am passing children as props</p>
-    </Box>
-  </main>;
-}
-
+  return <LocalStorage/>;
+};
 
 export default App;
