@@ -1,38 +1,17 @@
 import React from "react";
-import Child from "./components/Child";
-import { ThemeProvider } from "./context/Theme";
-// const LocalStorage = () => {
-//   const [name, setName] = useState(() => {
-//     const savedName = localStorage.getItem("name");
-//     return savedName ? JSON.parse(savedName) : "";
-//   });
+import Counter from "./components/Counter.jsx";
+import Cart from "./components/Cart.jsx";
 
-//   useEffect(() => {
-//     localStorage.setItem("name", JSON.stringify(name));
-//   }, [name]);
-
-//   function eventHandler(e) {
-//     setName(e.target.value);
-//   }
-
-//   function clearEventHandler() {
-//     setName("");
-//   }
-
-//   return (
-//     <div>
-//       <h1>Name: {name}</h1>
-//       <input value={name} onChange={eventHandler} />
-//       <button onClick={clearEventHandler}>Clear</button>
-//     </div>
-//   );
-// };
 
 const App = () => {
   return (
-    <ThemeProvider>
-      <Child />
-    </ThemeProvider>
+    // <ThemeProvider>
+    //   <Child />
+    // </ThemeProvider>
+    <div>
+      <Counter/>
+      <Cart/>
+    </div>
   );
 };
 
